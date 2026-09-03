@@ -29,6 +29,7 @@ import ServiceTimesPage from "./pages/admin/ServiceTimesPage";
 import UsersPage from "./pages/admin/UsersPage";
 import ReportsPage from "./pages/admin/ReportsPage";
 import AdminRosterPage from "./pages/admin/RosterPage";
+import ManualPage from "./pages/admin/ManualPage";
 
 export default function App() {
   const { session, loading } = useAuth();
@@ -138,6 +139,7 @@ function AdminRoutes() {
     { to: "/admin/usuarios", label: "Usuários" },
     { to: "/admin/lista", label: "Lista" },
     { to: "/admin/relatorios", label: "Relatórios" },
+    { to: "/admin/manual", label: "Manual" },
   ];
   const defaultPath = isGlobalAdmin ? "/admin/igrejas" : "/admin/usuarios";
   return (
@@ -149,6 +151,7 @@ function AdminRoutes() {
         <Route path="admin/usuarios" element={<UsersPage />} />
         <Route path="admin/lista" element={<AdminRosterPage />} />
         <Route path="admin/relatorios" element={<ReportsPage />} />
+        <Route path="admin/manual" element={<ManualPage />} />
         <Route path="*" element={<Navigate to={defaultPath} replace />} />
       </Route>
     </Routes>
