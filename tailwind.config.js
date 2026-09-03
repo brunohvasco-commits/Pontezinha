@@ -34,6 +34,12 @@ export default {
       borderRadius: {
         xl2: "1.25rem",
       },
+      fontFamily: {
+        // "PONTE" — bold, arredondada, chapada.
+        display: ["Fredoka", "system-ui", "sans-serif"],
+        // "zinha" — script solto, como na marca original.
+        script: ["Pacifico", "cursive"],
+      },
     },
   },
   plugins: [],

@@ -2,6 +2,7 @@ import { NavLink, Outlet } from "react-router-dom";
 import { useEffect } from "react";
 import { useAuth } from "../lib/AuthProvider";
 import { requestNotificationPermission } from "../lib/notifications";
+import Logo from "./Logo";
 
 interface NavItem {
   to: string;
@@ -34,10 +35,8 @@ export default function PortalLayout({
       <header className={`${headerBg} px-4 pb-5 pt-4 text-white shadow-sm`}>
         <div className="mx-auto flex max-w-3xl items-center justify-between">
           <div>
-            <p className="text-xs font-medium uppercase tracking-wide text-white/70">
-              Pontezinha
-            </p>
-            <h1 className="text-xl font-bold">{title}</h1>
+            <Logo variant="inline" />
+            <h1 className="mt-0.5 text-sm font-medium text-white/80">{title}</h1>
           </div>
           <div className="text-right">
             <p className="text-sm font-semibold">{profile?.full_name}</p>

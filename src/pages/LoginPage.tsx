@@ -2,6 +2,7 @@ import { FormEvent, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "../lib/supabaseClient";
 import { Button, Card, ErrorText, Field, Input } from "../components/ui";
+import Logo from "../components/Logo";
 
 export default function LoginPage() {
   const navigate = useNavigate();
@@ -31,11 +32,8 @@ export default function LoginPage() {
     <div className="flex min-h-screen items-center justify-center bg-gradient-to-b from-brand-50 via-white to-sunny-50 px-4">
       <div className="w-full max-w-sm">
         <div className="mb-6 text-center">
-          <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-3xl bg-gradient-to-br from-brand-400 to-brand-600 text-3xl shadow-lg shadow-brand-500/30">
-            🌉
-          </div>
-          <h1 className="text-2xl font-bold text-brand-800">Pontezinha</h1>
-          <p className="text-sm text-gray-500">Check-in e check-out de crianças</p>
+          <Logo />
+          <p className="mt-1 text-sm text-gray-500">Check-in e check-out de crianças</p>
         </div>
         <Card>
           <form onSubmit={handleSubmit}>
