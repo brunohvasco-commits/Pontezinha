@@ -4,18 +4,35 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Turquesa da identidade visual "A Ponte" (somosaponte.inpeaceapp.com).
         brand: {
-          50: "#f4f7f4",
-          100: "#e4ece3",
-          200: "#c9d9c8",
-          300: "#a3bfa1",
-          400: "#78a075",
-          500: "#578354",
-          600: "#436740",
-          700: "#375235",
-          800: "#2f422d",
-          900: "#283727",
+          50: "#f0fafa",
+          100: "#daf2f1",
+          200: "#b3e4e3",
+          300: "#82d0ce",
+          400: "#52bcb9",
+          500: "#34b1b0",
+          600: "#2a8f8e",
+          700: "#226f6e",
+          800: "#1b5756",
+          900: "#153f3f",
         },
+        // Coral quente para destaques lúdicos (convites, números, badges).
+        sunny: {
+          50: "#fff4ed",
+          100: "#ffe6d5",
+          200: "#ffc9a8",
+          300: "#ffa66e",
+          400: "#ff8438",
+          500: "#fa6a14",
+          600: "#e2530b",
+          700: "#bb3f0b",
+          800: "#953310",
+          900: "#792c10",
+        },
+      },
+      borderRadius: {
+        xl2: "1.25rem",
       },
     },
   },

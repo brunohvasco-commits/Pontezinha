@@ -15,11 +15,11 @@ export function Button({
   variant?: "primary" | "secondary" | "danger" | "ghost";
 }) {
   const base =
-    "inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition disabled:opacity-50 disabled:cursor-not-allowed";
+    "inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100";
   const variants: Record<string, string> = {
-    primary: "bg-brand-600 text-white hover:bg-brand-700 shadow-sm",
+    primary: "bg-brand-600 text-white shadow-md shadow-brand-600/20 hover:bg-brand-700 hover:shadow-lg",
     secondary: "bg-brand-100 text-brand-800 hover:bg-brand-200",
-    danger: "bg-red-600 text-white hover:bg-red-700",
+    danger: "bg-red-600 text-white shadow-md shadow-red-600/20 hover:bg-red-700",
     ghost: "bg-transparent text-brand-700 hover:bg-brand-50",
   };
   return (
@@ -31,7 +31,7 @@ export function Input(props: InputHTMLAttributes<HTMLInputElement>) {
   return (
     <input
       {...props}
-      className={`w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500 ${
+      className={`w-full rounded-xl2 border-2 border-gray-200 px-3.5 py-2.5 text-sm transition focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200 ${
         props.className ?? ""
       }`}
     />
@@ -42,7 +42,7 @@ export function Select(props: SelectHTMLAttributes<HTMLSelectElement>) {
   return (
     <select
       {...props}
-      className={`w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500 ${
+      className={`w-full rounded-xl2 border-2 border-gray-200 bg-white px-3.5 py-2.5 text-sm transition focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200 ${
         props.className ?? ""
       }`}
     />
@@ -53,7 +53,7 @@ export function Textarea(props: TextareaHTMLAttributes<HTMLTextAreaElement>) {
   return (
     <textarea
       {...props}
-      className={`w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500 ${
+      className={`w-full rounded-xl2 border-2 border-gray-200 px-3.5 py-2.5 text-sm transition focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200 ${
         props.className ?? ""
       }`}
     />
@@ -93,7 +93,7 @@ export function Card({
 }) {
   return (
     <div
-      className={`rounded-2xl border border-gray-200 bg-white p-4 shadow-sm ${className}`}
+      className={`rounded-3xl border border-gray-100 bg-white p-4 shadow-[0_2px_10px_-2px_rgba(20,60,60,0.08)] ${className}`}
       {...props}
     >
       {children}
@@ -117,7 +117,7 @@ export function Badge({
   };
   return (
     <span
-      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${tones[tone]}`}
+      className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${tones[tone]}`}
     >
       {children}
     </span>
@@ -134,7 +134,7 @@ export function Spinner({ className = "" }: { className?: string }) {
 
 export function FullPageSpinner() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-brand-50">
+    <div className="flex min-h-screen items-center justify-center bg-gradient-to-b from-brand-50 via-white to-sunny-50">
       <Spinner className="h-8 w-8" />
     </div>
   );
@@ -148,7 +148,7 @@ export function EmptyState({
   description?: string;
 }) {
   return (
-    <div className="rounded-2xl border border-dashed border-gray-300 p-8 text-center">
+    <div className="rounded-3xl border-2 border-dashed border-brand-200 bg-brand-50/40 p-8 text-center">
       <p className="font-medium text-gray-700">{title}</p>
       {description && (
         <p className="mt-1 text-sm text-gray-500">{description}</p>
@@ -169,7 +169,7 @@ export function PageHeader({
   return (
     <div className="mb-5 flex items-start justify-between gap-3">
       <div>
-        <h1 className="text-xl font-semibold text-gray-900">{title}</h1>
+        <h1 className="text-xl font-bold text-gray-900">{title}</h1>
         {subtitle && <p className="mt-0.5 text-sm text-gray-500">{subtitle}</p>}
       </div>
       {action}
