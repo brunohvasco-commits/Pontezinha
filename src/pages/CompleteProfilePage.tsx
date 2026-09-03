@@ -42,13 +42,19 @@ export default function CompleteProfilePage() {
     }
     setError(null);
     setLoading(true);
-    const { error } = await supabase.from("profiles").insert({
-      id: session.user.id,
-      full_name: fullName,
-      phone,
-      role,
-      church_id: role === "volunteer" ? churchId : null,
-    });
+    // upsert (não insert): se o usuário já tiver um perfil — por exemplo,
+    // reenviou o formulário depois de um sucesso que não navegou a tempo —
+    // isso atualiza em vez de falhar com erro de chave duplicada.
+    const { error } = await supabase.from("profiles").upsert(
+      {
+        id: session.user.id,
+        full_name: fullName,
+        phone,
+        role,
+        church_id: role === "volunteer" ? churchId : null,
+      },
+      { onConflict: "id" }
+    );
     setLoading(false);
     if (error) {
       setError(error.message);

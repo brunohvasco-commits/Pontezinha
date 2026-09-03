@@ -66,13 +66,19 @@ export default function SignupPage() {
     }
 
     if (data.session && data.user) {
-      const { error: profileError } = await supabase.from("profiles").insert({
-        id: data.user.id,
-        full_name: fullName,
-        phone,
-        role,
-        church_id: role === "volunteer" ? churchId : null,
-      });
+      // upsert: um reenvio do formulário, ou um "cadastro" repetido de um
+      // e-mail que já tem conta confirmada, não deve quebrar com erro de
+      // chave duplicada — só atualiza os dados.
+      const { error: profileError } = await supabase.from("profiles").upsert(
+        {
+          id: data.user.id,
+          full_name: fullName,
+          phone,
+          role,
+          church_id: role === "volunteer" ? churchId : null,
+        },
+        { onConflict: "id" }
+      );
       setLoading(false);
       if (profileError) {
         setError("Conta criada, mas houve um erro ao salvar o perfil: " + profileError.message);
