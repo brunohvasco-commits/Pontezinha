@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "../lib/supabaseClient";
+import { useAuth } from "../lib/AuthProvider";
 import {
   Button,
   Card,
@@ -13,6 +14,7 @@ import type { Church, UserRole } from "../lib/types";
 
 export default function SignupPage() {
   const navigate = useNavigate();
+  const { refreshProfile } = useAuth();
   const [role, setRole] = useState<UserRole>("parent");
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
@@ -84,6 +86,10 @@ export default function SignupPage() {
         setError("Conta criada, mas houve um erro ao salvar o perfil: " + profileError.message);
         return;
       }
+      // Sem isso, o AuthProvider ainda acha que não existe perfil (ele
+      // checou antes deste insert terminar) e mostraria a tela de
+      // "complete seu cadastro" de novo por engano.
+      await refreshProfile();
       navigate("/", { replace: true });
       return;
     }

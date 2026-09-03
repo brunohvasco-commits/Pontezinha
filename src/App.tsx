@@ -22,11 +22,13 @@ import VolunteerChatInboxPage from "./pages/volunteer/VolunteerChatInboxPage";
 import VolunteerChatPage from "./pages/volunteer/VolunteerChatPage";
 import ActivitiesPage from "./pages/volunteer/ActivitiesPage";
 import LabelPrintPage from "./pages/volunteer/LabelPrintPage";
+import RosterPage from "./pages/volunteer/RosterPage";
 
 import ChurchesPage from "./pages/admin/ChurchesPage";
 import ServiceTimesPage from "./pages/admin/ServiceTimesPage";
 import VolunteersPage from "./pages/admin/VolunteersPage";
 import ReportsPage from "./pages/admin/ReportsPage";
+import AdminRosterPage from "./pages/admin/RosterPage";
 
 export default function App() {
   const { session, loading } = useAuth();
@@ -105,6 +107,7 @@ function VolunteerRoutes() {
 
   const navItems = [
     { to: "/voluntario/fila", label: "Fila" },
+    { to: "/voluntario/lista", label: "Lista" },
     { to: "/voluntario/checkout", label: "Check-out" },
     { to: "/voluntario/mensagens", label: "Mensagens" },
     { to: "/voluntario/atividades", label: "Atividades" },
@@ -114,6 +117,7 @@ function VolunteerRoutes() {
       <Route element={<PortalLayout title="Área do voluntário" navItems={navItems} />}>
         <Route index element={<Navigate to="/voluntario/fila" replace />} />
         <Route path="voluntario/fila" element={<QueuePage />} />
+        <Route path="voluntario/lista" element={<RosterPage />} />
         <Route path="voluntario/checkout" element={<CheckoutPage />} />
         <Route path="voluntario/mensagens" element={<VolunteerChatInboxPage />} />
         <Route path="voluntario/conversa/:checkinId" element={<VolunteerChatPage />} />
@@ -129,6 +133,7 @@ function AdminRoutes() {
     { to: "/admin/igrejas", label: "Igrejas" },
     { to: "/admin/horarios", label: "Horários" },
     { to: "/admin/voluntarios", label: "Voluntários" },
+    { to: "/admin/lista", label: "Lista" },
     { to: "/admin/relatorios", label: "Relatórios" },
   ];
   return (
@@ -138,6 +143,7 @@ function AdminRoutes() {
         <Route path="admin/igrejas" element={<ChurchesPage />} />
         <Route path="admin/horarios" element={<ServiceTimesPage />} />
         <Route path="admin/voluntarios" element={<VolunteersPage />} />
+        <Route path="admin/lista" element={<AdminRosterPage />} />
         <Route path="admin/relatorios" element={<ReportsPage />} />
       </Route>
       <Route path="*" element={<Navigate to="/admin/igrejas" replace />} />
