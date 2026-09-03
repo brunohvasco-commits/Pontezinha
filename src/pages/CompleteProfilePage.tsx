@@ -56,8 +56,13 @@ export default function CompleteProfilePage() {
       { onConflict: "id" }
     );
     setLoading(false);
-    if (error) {
-      setError(error.message);
+    // 23505 = já existe uma linha (corrida entre abas/cliques duplicados).
+    // Não é um erro de verdade: o cadastro já está lá, só falta atualizar
+    // a tela.
+    if (error && error.code !== "23505") {
+      setError(
+        "Não foi possível salvar seu cadastro agora. Tente novamente em instantes."
+      );
       return;
     }
     await refreshProfile();

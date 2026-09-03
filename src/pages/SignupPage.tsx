@@ -61,16 +61,21 @@ export default function SignupPage() {
       setLoading(false);
       setError(
         signUpError.message.includes("already registered")
-          ? "Este e-mail já está cadastrado."
+          ? "Este e-mail já tem cadastro. Faça login em vez de criar uma conta nova."
           : signUpError.message
       );
       return;
     }
 
+    // Supabase retorna `identities: []` (sem erro) quando o e-mail já tinha
+    // conta — não sobrescreve os dados dela, só avisa e manda pro login.
+    if (data.user && data.user.identities && data.user.identities.length === 0) {
+      setLoading(false);
+      setError("Este e-mail já tem cadastro. Faça login em vez de criar uma conta nova.");
+      return;
+    }
+
     if (data.session && data.user) {
-      // upsert: um reenvio do formulário, ou um "cadastro" repetido de um
-      // e-mail que já tem conta confirmada, não deve quebrar com erro de
-      // chave duplicada — só atualiza os dados.
       const { error: profileError } = await supabase.from("profiles").upsert(
         {
           id: data.user.id,
@@ -82,8 +87,12 @@ export default function SignupPage() {
         { onConflict: "id" }
       );
       setLoading(false);
-      if (profileError) {
-        setError("Conta criada, mas houve um erro ao salvar o perfil: " + profileError.message);
+      // 23505 só pode acontecer numa corrida rara (ex: duplo clique) — trata
+      // como sucesso, não como erro.
+      if (profileError && profileError.code !== "23505") {
+        setError(
+          "Conta criada, mas houve um erro ao salvar o perfil. Tente entrar pelo login."
+        );
         return;
       }
       // Sem isso, o AuthProvider ainda acha que não existe perfil (ele

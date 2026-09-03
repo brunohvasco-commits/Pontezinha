@@ -26,7 +26,7 @@ import RosterPage from "./pages/volunteer/RosterPage";
 
 import ChurchesPage from "./pages/admin/ChurchesPage";
 import ServiceTimesPage from "./pages/admin/ServiceTimesPage";
-import VolunteersPage from "./pages/admin/VolunteersPage";
+import UsersPage from "./pages/admin/UsersPage";
 import ReportsPage from "./pages/admin/ReportsPage";
 import AdminRosterPage from "./pages/admin/RosterPage";
 
@@ -129,24 +129,28 @@ function VolunteerRoutes() {
 }
 
 function AdminRoutes() {
+  const { profile } = useAuth();
+  const isGlobalAdmin = profile?.church_id === null;
+
   const navItems = [
-    { to: "/admin/igrejas", label: "Igrejas" },
+    ...(isGlobalAdmin ? [{ to: "/admin/igrejas", label: "Igrejas" }] : []),
     { to: "/admin/horarios", label: "Horários" },
-    { to: "/admin/voluntarios", label: "Voluntários" },
+    { to: "/admin/usuarios", label: "Usuários" },
     { to: "/admin/lista", label: "Lista" },
     { to: "/admin/relatorios", label: "Relatórios" },
   ];
+  const defaultPath = isGlobalAdmin ? "/admin/igrejas" : "/admin/usuarios";
   return (
     <Routes>
       <Route element={<PortalLayout title="Administração" navItems={navItems} accent="slate" />}>
-        <Route index element={<Navigate to="/admin/igrejas" replace />} />
-        <Route path="admin/igrejas" element={<ChurchesPage />} />
+        <Route index element={<Navigate to={defaultPath} replace />} />
+        {isGlobalAdmin && <Route path="admin/igrejas" element={<ChurchesPage />} />}
         <Route path="admin/horarios" element={<ServiceTimesPage />} />
-        <Route path="admin/voluntarios" element={<VolunteersPage />} />
+        <Route path="admin/usuarios" element={<UsersPage />} />
         <Route path="admin/lista" element={<AdminRosterPage />} />
         <Route path="admin/relatorios" element={<ReportsPage />} />
+        <Route path="*" element={<Navigate to={defaultPath} replace />} />
       </Route>
-      <Route path="*" element={<Navigate to="/admin/igrejas" replace />} />
     </Routes>
   );
 }
